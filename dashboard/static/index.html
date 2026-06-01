@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SlopDetector AI 🕵️‍♂️ | Premium AI Writing Analysis</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Animated Gradients -->
+    <div class="bg-gradient-glow blob-1"></div>
+    <div class="bg-gradient-glow blob-2"></div>
+    <div class="bg-gradient-glow blob-3"></div>
+
+    <div class="app-container">
+        <!-- Modern Glassmorphic Header -->
+        <header class="glass-panel main-header">
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-user-secret"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>SlopDetector <span class="accent-text">AI</span></h1>
+                    <p class="tagline">Next-Generation AI Content Analysis</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <span class="status-badge pulse-green">
+                    <span class="indicator-dot"></span> Model Active
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="workspace-grid">
+            <!-- Left Side: Writing Sandbox -->
+            <section class="glass-panel section-sandbox">
+                <div class="panel-header">
+                    <div class="title-wrap">
+                        <i class="fa-solid fa-pen-nib icon-header"></i>
+                        <h2>Writing Sandbox</h2>
+                    </div>
+                    <div class="sample-loaders">
+                        <button id="load-human-btn" class="sample-btn human-sample-btn">
+                            <i class="fa-solid fa-user"></i> Human Sample
+                        </button>
+                        <button id="load-ai-btn" class="sample-btn ai-sample-btn">
+                            <i class="fa-solid fa-robot"></i> AI Sample
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="textarea-container">
+                    <textarea 
+                        id="input-text" 
+                        placeholder="Paste your text here (paragraphs, essays, reports, or articles)... We recommend analyzing at least one complete sentence for best accuracy."
+                    ></textarea>
+                </div>
+                
+                <div class="panel-footer">
+                    <div class="stats-badge">
+                        <span id="char-count">0</span> chars | <span id="word-count">0</span> words
+                    </div>
+                    <div class="action-buttons">
+                        <button id="clear-btn" class="secondary-btn">
+                            <i class="fa-solid fa-trash-can"></i> Clear
+                        </button>
+                        <button id="analyze-btn" class="primary-btn">
+                            <span>Analyze Text</span>
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Circular Gauge & Overview -->
+            <section class="glass-panel section-results">
+                <div class="panel-header">
+                    <div class="title-wrap">
+                        <i class="fa-solid fa-chart-simple icon-header"></i>
+                        <h2>Overall Authenticity</h2>
+                    </div>
+                </div>
+
+                <div class="results-placeholder" id="placeholder-view">
+                    <div class="placeholder-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>Awaiting Analysis</h3>
+                    <p>Input your text or load a sample on the left, then click analyze to review advanced authenticity metrics.</p>
+                </div>
+
+                <div class="results-content hidden" id="results-view">
+                    <!-- Gauge Ring container -->
+                    <div class="gauge-card">
+                        <div class="svg-gauge-container">
+                            <svg class="circular-gauge" viewBox="0 0 100 100">
+                                <circle class="gauge-bg" cx="50" cy="50" r="40" />
+                                <circle class="gauge-fill" id="gauge-progress" cx="50" cy="50" r="40" />
+                            </svg>
+                            <div class="gauge-inner-val">
+                                <span id="gauge-percentage">0%</span>
+                                <span class="gauge-label">AI Slop Score</span>
+                            </div>
+                        </div>
+                        
+                        <div class="verdict-banner" id="verdict-banner">
+                            <span class="verdict-icon"><i class="fa-solid fa-circle-info"></i></span>
+                            <span class="verdict-text" id="verdict-text">Verifying...</span>
+                        </div>
+                    </div>
+
+                    <!-- Small Stat Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">Total Sentences</span>
+                            <span class="stat-value" id="stat-total-sentences">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">AI Highlight Ratio</span>
+                            <span class="stat-value" id="stat-ai-ratio">0%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- New Visual Area Chart for Sentence Probabilities -->
+                    <div class="chart-container" id="probability-chart-container">
+                        <span class="chart-title">Sentence-Level AI Probability Profile</span>
+                        <div class="chart-canvas-wrap">
+                            <svg id="svg-probability-chart" viewBox="0 0 100 30" preserveAspectRatio="none">
+                                <defs>
+                                    <linearGradient id="chart-glow-grad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="rgba(139, 92, 246, 0.45)" />
+                                        <stop offset="100%" stop-color="rgba(6, 182, 212, 0.0)" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Line and Area dynamically injected by JS -->
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Loading State Skeleton -->
+                <div class="loading-state hidden" id="loading-view">
+                    <div class="spinner-container">
+                        <div class="glow-spinner"></div>
+                        <i class="fa-solid fa-user-secret center-icon"></i>
+                    </div>
+                    <h3>Scanning Document...</h3>
+                    <p>Tokenizing text and executing LoRA sequence classification. Please hold on.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Row: Sentence Highlight Visualizer -->
+        <section class="glass-panel section-visualizer hidden" id="visualizer-section">
+            <div class="panel-header">
+                <div class="title-wrap">
+                    <i class="fa-solid fa-magnifying-glass-chart icon-header"></i>
+                    <h2>Interactive Sentence Highlighter</h2>
+                </div>
+                <div class="legend">
+                    <span class="legend-item"><span class="legend-color ai-dot"></span> AI Generated</span>
+                    <span class="legend-item"><span class="legend-color human-dot"></span> Human Written</span>
+                </div>
+            </div>
+            
+            <div class="visualizer-content">
+                <p class="visualizer-instructions"><i class="fa-solid fa-lightbulb"></i> Hover or click on a sentence below to inspect its unique probability score in detail.</p>
+                <div class="highlighted-text-box" id="highlighted-text-container">
+                    <!-- Dynamic spans injected here -->
+                </div>
+                <div class="sentence-inspector-card hidden" id="inspector-card">
+                    <div class="inspector-header">
+                        <span class="inspector-badge" id="inspector-badge">AI 94.2%</span>
+                        <span class="inspector-close" id="inspector-close"><i class="fa-solid fa-xmark"></i></span>
+                    </div>
+                    <p class="inspector-text" id="inspector-text">"Selected sentence content..."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Premium Footer -->
+        <footer class="main-footer">
+            <p>Built with ❤️ using <strong>BERT (LoRA)</strong> & <strong>FastAPI</strong>. Dedicated to transparent AI forensics.</p>
+        </footer>
+    </div>
+
+    <!-- Script file -->
+    <script src="script.js"></script>
+</body>
+</html>
